@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE AARVI ARCHIVES | CASE 008</title>
+<style>
+:root{--bg:#080d18;--panel:#111b2d;--panel2:#19263b;--gold:#d8b56d;--cream:#eee8d9;--muted:#a1aec0;--red:#c16c70;--green:#91c3a0;--line:#35445b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,serif;line-height:1.7}
+header{text-align:center;padding:55px 15px 35px;background:radial-gradient(ellipse at top,#293951,var(--bg) 75%);border-bottom:1px solid var(--line)}
+.eyebrow,.small,.tag,.number{font-family:Arial,sans-serif;letter-spacing:2px}.eyebrow{color:var(--gold);font-size:11px}
+h1{font-size:clamp(34px,8vw,62px);color:var(--gold);margin:15px 0}.subtitle{font:11px Arial;color:var(--muted);letter-spacing:2px}
+main{max-width:850px;margin:auto;padding:20px 15px 70px}.panel{background:linear-gradient(145deg,var(--panel),#0d1727);border:1px solid var(--line);padding:23px;margin:20px 0;box-shadow:0 10px 30px #0005}
+h2{color:var(--gold);font-size:24px;margin-top:5px}.tag{display:inline-block;border:1px solid var(--gold);padding:4px 9px;color:var(--gold);font-size:10px}
+.small{font-size:11px;color:var(--muted);letter-spacing:.5px}
+button{cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#101522;padding:12px 16px;font:bold 12px Arial,sans-serif;letter-spacing:1px;margin:7px 5px 0 0}
+button.secondary{background:transparent;color:var(--gold)}button:disabled{opacity:.4}
+input{width:100%;background:#080f1c;color:var(--cream);border:1px solid var(--line);padding:14px;font-size:16px;margin:12px 0}
+.progress{height:5px;background:#26364c;margin:15px 0}.progress div{height:100%;background:var(--gold);width:0%;transition:.3s}
+.hidden{display:none!important}.feedback{min-height:25px;font:13px Arial,sans-serif;color:var(--red)}.good{color:var(--green)}
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.archive{background:var(--panel2);color:var(--cream);text-align:left;border:1px solid var(--line);padding:17px;min-height:130px}
+.archive strong{display:block;color:var(--gold);font:14px Arial;margin-bottom:8px}.archive span{font:12px Arial;color:var(--muted);letter-spacing:0}
+.question{border-top:1px solid var(--line);padding:18px 0}.option{display:block;width:100%;text-align:left;background:#0a1424;color:var(--cream);border:1px solid var(--line);padding:12px;font:14px Georgia;margin:8px 0;letter-spacing:0}
+.option.correct{border-color:var(--green);color:var(--green)}.option.wrong{border-color:var(--red);color:var(--red)}
+.letter{white-space:pre-line;line-height:1.95;border-left:2px solid var(--gold);padding-left:18px}
+#finalLetter{animation:reveal .8s ease}@keyframes reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+footer{text-align:center;color:var(--muted);font:10px Arial;letter-spacing:2px;padding:25px}hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+@media(max-width:500px){.panel{padding:17px}header{padding-top:38px}}
+</style>
+</head>
+<body>
+<header id="siteHeader">
+<div class="eyebrow">CLASSIFIED · PERSONAL ARCHIVES · 2026</div>
+<h1>THE AARVI ARCHIVES</h1>
+<div class="subtitle">CASE 008 · SUBJECT: AARVI · CLEARANCE REQUIRED</div>
+</header>
+<main>
+<section class="panel" id="intro">
+<span class="tag">CONFIDENTIAL DOSSIER</span><h2>Subject 008: Aarvi</h2>
+<p>Fifteen years of existence. Eight years of friendship. An encyclopaedic interest in fictional universes, mythology, romantic cinema and literature.</p>
+<p>Known associate: Greha. Known offences: excessive sarcasm, unreasonable fruit taxation and an alarming ability to detect emotional disturbances before they are verbally reported.</p>
+<p class="small">Six primary cases. Ten supplementary archives. One investigator. An unreasonable amount of knowledge required.</p>
+<button onclick="startCases()">ACCEPT CASE FILE</button>
+</section>
+<section class="panel hidden" id="mainCases">
+<span class="tag">LEVEL I · PERSONAL INVESTIGATION</span><h2>The Six Primary Cases</h2><p class="small">Clear all six to unlock the supplementary archives.</p>
+<div class="progress"><div id="mainProgress"></div></div><p class="small" id="mainCount">0 / 6 CLEARED</p><div id="caseArea"></div>
+</section>
+<section class="panel hidden" id="archives">
+<span class="tag">LEVEL II · SPECIALIST CLEARANCE</span><h2>The Extended Archives</h2><p>Choose your area of expertise. Each archive contains three questions.</p>
+<div class="progress"><div id="archiveProgress"></div></div><p class="small" id="archiveCount">0 / 10 COMPLETED</p>
+<div class="archive-grid" id="archiveGrid"></div>
+<div id="finalGate" class="hidden">
+<hr><p class="small">ALL TEN ARCHIVES VERIFIED · FINAL DOCUMENT READY</p>
+<button id="revealButton" onclick="revealLetter()">OPEN FINAL LETTER</button>
+</div>
+</section>
+<section class="panel hidden" id="quizPanel"><button class="secondary" onclick="backToArchives()">← ARCHIVES</button><div id="quizContent"></div></section>
+<section class="panel hidden" id="finalLetter">
+<span class="tag">FINAL DOCUMENT · PERSONAL AND NON-TRANSFERABLE</span>
+<h2>To the person behind Subject 008.</h2>
+<div class="letter">Happy fifteenth birthday, you absolute menace.
+
+Eight years. Eight whole years.
+
+We met in Grade 2 because a teacher decided to seat us together. There was no dramatic prophecy, no orchestral soundtrack, no indication that this random classroom arrangement would turn into one of the most important friendships in my life.
+
+And yet, here we are.
+
+I don't think I tell you enough how grateful I am for you. Not just for the funny conversations, the daily nonsense, the arguments, the insults disguised as affection, or the fact that you have somehow made collecting fruit tax a legitimate profession.
+
+I mean the serious things, too.
+
+I still remember Grade 7, when I was away for so long because of dengue. You called. You checked on me. You tried to cheer me up. You made an unpleasant and frightening time feel a little less lonely. I don't think you realise how much that meant to me. I haven't forgotten it.
+
+You have this irritating ability to notice things. You can read a room, read people, and sometimes read me before I've even decided what I'm feeling. It is deeply inconvenient. Unfortunately, I appreciate it.
+
+I love that we can talk about practically anything. Books, mythology, fictional characters, films, poetry, absolute rubbish, and the occasional discussion about men that should probably be submitted for academic review.
+
+I love that you write. I love that you read. I love how much you know about the things you care about. I love that your brain has apparently decided to store the entirety of Hindu mythology, Harry Potter lore, Heartstopper, Bollywood romance, fanfiction, BL, and Chhota Bheem simultaneously. A medical marvel, frankly.
+
+Next year, things might look different. I'll be taking PCM and engineering will probably consume a considerable portion of my existence. You're considering psychology or gynaecology. Different streams, different routines, different classrooms. We don't know exactly what comes next.
+
+But I don't want to treat that uncertainty like an ending.
+
+We have no idea where we'll be years from now, what we'll be doing, or what sort of people we'll have become. I hope we get to find out. I hope we keep exchanging ridiculous messages, sending each other things we know the other will appreciate, arguing over fictional people, and remembering that one teacher who accidentally started all this.
+
+Thank you for being there. Thank you for being yourself. Thank you for eight years of friendship, and for making ordinary days considerably less ordinary.
+
+I hope fifteen is kind to you. I hope you get to do things that make you happy, discover things that fascinate you, write things you're proud of, and become everything you want to become.
+
+And, for the record, the fruit tax is getting out of hand.
+
+Happy birthday, Aarvi.
+
+Here's to whatever comes next. Not a goodbye. Not even remotely.
+
+— Greha</div>
+<hr><p class="small">CASE STATUS: CLOSED. FRIENDSHIP STATUS: ONGOING.</p>
+</section>
+</main>
+<footer>END OF FILE · CASE 008 · UNAUTHORISED ACCESS ENCOURAGED</footer>
+<script>
+const cases=[
+{title:"CASE 01 · THE CLASSROOM INCIDENT",clue:"Decode using A1Z26, where A=1, B=2 and so on:<br><br><b>19 - 5 - 3 - 15 - 14 - 4</b>",answer:"SECOND",hint:"The first two letters are S and E."},
+{title:"CASE 02 · THE TIME RECORD",clue:"The friendship began in Grade 2. It has lasted eight years. Enter the number of years as a word.",answer:"EIGHT",hint:"Count the years, not the school grades."},
+{title:"CASE 03 · THE FANFICTION TRANSMISSION",clue:"A Caesar cipher has shifted every letter three places forward:<br><br><b>IDQILFWLRQ</b><br><br>Reverse the shift.",answer:"FANFICTION",hint:"Move each letter three positions backwards."},
+{title:"CASE 04 · THE FRUIT TAX",clue:"Subtract three from every number, then decode with A1Z26:<br><br><b>09 - 21 - 24 - 12 - 23</b>",answer:"FRUIT",hint:"The answer mysteriously disappears at recess."},
+{title:"CASE 05 · THE LINGUISTIC EVIDENCE",clue:"Remove every second character, beginning with the second:<br><br><b>SxWxExAxRxIxNxG</b>",answer:"SWEARING",hint:"Read the odd-numbered positions."},
+{title:"CASE 06 · THE FUTURE FILE",clue:"Reverse this message:<br><br><b>NETTIRWNU</b>",answer:"UNWRITTEN",hint:"It begins with U. It describes the future."}
+];
+const archives=[
+{title:"THE DIVINE ARCHIVES",desc:"Epics, Puranas, regional traditions, lesser-known narratives and philosophical lore.",questions:[
+["In the Mahabharata, which two figures are identified with Nara and Narayana?",["Arjuna and Krishna","Bhima and Balarama","Karna and Surya","Yudhishthira and Dharma"],0,"The Nara-Narayana association connects Arjuna and Krishna."],
+["In the Bhagavata Purana, which asura takes the Earth into the cosmic waters before being defeated by Varaha?",["Hiranyakashipu","Hiranyaksha","Bali","Vritra"],1,"Hiranyaksha is defeated by Varaha."],
+["Which Upanishad contains the dialogue between Yama and Nachiketa?",["Kena","Katha","Isha","Mundaka"],1,"The Katha Upanishad explores the Self and death through their dialogue."]
+]},
+{title:"THE WIZARDING WORLD",desc:"Book canon, family histories, magical rules and details the films don't always preserve.",questions:[
+["Who gives Harry the information that leads him to understand how Sirius escaped from Azkaban?",["Dumbledore","Hermione","Peter Pettigrew","Lupin"],2,"Pettigrew's Animagus form and the map help explain the escape."],
+["Which Black family member does Kreacher describe as having taken the locket to the cave?",["Sirius","Regulus","Orion","Phineas"],1,"Regulus Black took the locket and left Kreacher instructions."],
+["What is the core of the wand that chooses Harry?",["Dragon heartstring","Unicorn hair","Phoenix feather","Thestral hair"],2,"Harry's wand contains a feather from Fawkes."]
+]},
+{title:"THE HEARTSTOPPER FILES",desc:"Graphic-novel continuity, character histories, relationships and subtle details.",questions:[
+["What is the name of Charlie's younger brother?",["Oliver","David","Harry","Michael"],0,"Oliver is Charlie's younger brother."],
+["Which sport does Nick play at Truham?",["Rugby","Football","Hockey","Cricket"],0,"Nick is a rugby player."],
+["Which two characters are the first couple Nick and Charlie befriend as a couple?",["Tara and Darcy","Tao and Elle","Imogen and Sahar","Tori and Michael"],0,"Tara and Darcy are an important couple in their circle."]
+]},
+{title:"THE FANFICTION UNDERGROUND",desc:"Character dynamics, story choices, fandom situations and fictional moral dilemmas.",questions:[
+["A writer changes one pivotal event in canon and follows the consequences through the story. What kind of story is this?",["Canon-compliant missing scene","Canon-divergent story","Direct retelling","Prequel"],1,"The point of divergence changes what follows."],
+["A usually antagonistic character becomes the protagonist, but their flaws remain. What makes the rewrite convincing?",["Removing every flaw","Preserving recognisable motivations and contradictions","Keeping the original ending","Changing their entire personality"],1,"A coherent character core makes reinterpretation believable."],
+["Two characters misunderstand each other, while readers know the truth. What creates the tension?",["The reader's information advantage","A sudden narrator change","A time skip","A change of setting"],0,"The audience knows what the characters do not."]
+]},
+{title:"THE BOLLYWOOD ARCHIVES",desc:"DDLJ, romantic cinema, scene details, characters and songs.",questions:[
+["In DDLJ, what is the name of Simran's younger sister?",["Pooja","Chutki","Preeti","Anjali"],1,"Simran's younger sister is Chutki."],
+["Who directed Dilwale Dulhania Le Jayenge?",["Karan Johar","Aditya Chopra","Yash Chopra","Sooraj Barjatya"],1,"Aditya Chopra directed DDLJ."],
+["In Jab We Met, what is the name of Kareena Kapoor's character?",["Naina","Geet","Aditi","Tara"],1,"She plays Geet Dhillon."]
+]},
+{title:"THE ROMANCE FILES",desc:"Romance novels, complicated character choices, emotional stakes and fictional relationships.",questions:[
+["A character repeatedly chooses another person's wellbeing but refuses to admit their feelings. What best reveals the contradiction?",["A grand speech","A small sacrifice they dismiss as meaningless","A makeover","An unrelated argument"],1,"Small unacknowledged sacrifices can reveal feelings."],
+["Two characters are compatible but clash because they interpret an action differently. What makes reconciliation believable?",["An unexplained change","A conversation addressing the misunderstanding","A third character deciding for them","An unexplained time skip"],1,"A satisfying resolution addresses the actual conflict."],
+["A relationship develops through ordinary repeated interactions rather than one confession. What drives it?",["Gradual emotional development","A sudden rescue","A surprise villain","An unreliable narrator"],0,"The relationship develops through accumulated moments."]
+]},
+{title:"THE POET'S ROOM",desc:"Interpretation, emotional subtext and original poetic passages.",questions:[
+["Read: 'The window held the evening light / long after the room had emptied.' Which interpretation is best supported?",["The room is alive","An absence or memory continues to occupy the space","The speaker dislikes sunlight","The room is being renovated"],1,"Lingering light suggests the emotional persistence of an absence."],
+["Read: 'I kept the key, though I had left the door.' What tension does this suggest?",["A practical lock problem","Emotional attachment after departure","Fear of travelling","A wish to return immediately"],1,"The key symbolises attachment surviving separation."],
+["A storm rages outside while the speaker remains still indoors. What contrast is suggested?",["External turmoil versus internal restraint","Summer versus winter","Youth versus age","Truth versus mathematics"],0,"The storm can mirror turmoil while the speaker suggests restraint."]
+]},
+{title:"THE CHHOTA BHEEM FILES",desc:"Characters, recurring roles and story-based deduction.",questions:[
+["Which character is Bheem's monkey companion?",["Kalia","Jaggu","Dholu","Bholu"],1,"Jaggu is Bheem's monkey companion."],
+["Which pair of brothers frequently appears alongside Kalia?",["Dholu and Bholu","Raju and Jaggu","Bheem and Raju","Chutki and Indumati"],0,"Dholu and Bholu are the familiar twin brothers."],
+["Which character is known for being Bheem's close friend and often accompanying him?",["Jaggu","Kalia","Dholu","Raju"],0,"Jaggu often accompanies Bheem."]
+]},
+{title:"THE BL & FANDOM FILE",desc:"Character chemistry, story dynamics and fictional relationship deduction.",questions:[
+["A composed character becomes vulnerable around one particular person. What best establishes this dynamic?",["Identical behaviour everywhere","A contrast between public behaviour and private interaction","No independent goals","Narration alone"],1,"The public/private contrast gives the dynamic texture."],
+["A slow-burn relationship reaches a turning point. Which scene feels most earned?",["A sudden confession with no buildup","A callback to an earlier moment now carrying new meaning","An unrelated action sequence","A stranger's confession"],1,"A meaningful callback rewards attention to earlier scenes."],
+["Rivals gradually develop respect. What is the most convincing development?",["Instantly forgetting conflict","Recognising each other's competence through repeated choices","A narrator announcing friendship","Becoming identical"],1,"Respect develops through observed behaviour."]
+]},
+{title:"THE HUMAN BEHAVIOUR FILE",desc:"Complicated social situations, emotional awareness and deduction.",questions:[
+["Someone notices a friend is unusually quiet but makes space without demanding an explanation. What does this show?",["A certain diagnosis","Attentiveness without assuming they know everything","Deliberate ignorance","Avoidance"],1,"Care can coexist with respect for privacy."],
+["Someone is quiet in large groups but talkative with trusted friends. What conclusion is justified?",["They fear everyone","Their behaviour varies with context and comfort","They dislike all people","They are pretending"],1,"One setting does not define an entire personality."],
+["A friend remembers a small detail from months ago and uses it to make someone feel understood. What does this demonstrate?",["Perfect memory","Attention and consideration","Control","A need for praise"],1,"Remembering details can communicate care."]
+]}
+];
+let currentCase=0,completedCases=new Set(),completedArchives=new Set(),activeArchive=0,answered={};
+function show(id){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+function startCases(){show("mainCases");renderCase();}
+function renderCase(){
+if(currentCase>=cases.length){show("archives");renderArchives();return;}
+let c=cases[currentCase];document.getElementById("caseArea").innerHTML=`<div class="question"><div class="number small">${c.title}</div><p>${c.clue}</p><input id="caseAnswer" placeholder="ENTER ANSWER" autocomplete="off"><button onclick="checkCase()">SUBMIT</button><button class="secondary" onclick="hintCase()">HINT</button><div id="caseFeedback" class="feedback"></div></div>`;
+document.getElementById("caseAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")checkCase();});
+}
+function hintCase(){document.getElementById("caseFeedback").textContent=cases[currentCase].hint;}
+function checkCase(){
+let val=document.getElementById("caseAnswer").value.toUpperCase().replace(/[^A-Z]/g,""),f=document.getElementById("caseFeedback");
+if(val===cases[currentCase].answer){completedCases.add(currentCase++);f.textContent="Correct. The investigator is reluctantly impressed.";f.className="feedback good";document.getElementById("mainProgress").style.width=(completedCases.size/6*100)+"%";document.getElementById("mainCount").textContent=completedCases.size+" / 6 CLEARED";setTimeout(renderCase,700);}
+else{f.textContent="That answer has been rejected. Even the evidence is disappointed.";f.className="feedback";}
+}
+function renderArchives(){
+let grid=document.getElementById("archiveGrid");grid.innerHTML="";
+archives.forEach((a,i)=>{let b=document.createElement("button");b.className="archive";b.innerHTML=`<strong>${completedArchives.has(i)?"✓ ":""}${String(i+1).padStart(2,"0")} · ${a.title}</strong><span>${a.desc}</span><br><span>${completedArchives.has(i)?"CLEARED":"THREE QUESTIONS · SPECIALIST LEVEL"}</span>`;b.onclick=()=>openArchive(i);grid.appendChild(b);});
+document.getElementById("archiveProgress").style.width=(completedArchives.size/10*100)+"%";document.getElementById("archiveCount").textContent=completedArchives.size+" / 10 COMPLETED";
+document.getElementById("finalGate").classList.toggle("hidden",completedArchives.size!==10);
+}
+function openArchive(i){activeArchive=i;answered={};show("quizPanel");renderQuiz();}
+function renderQuiz(){
+let a=archives[activeArchive],html=`<span class="tag">SPECIALIST ARCHIVE ${activeArchive+1}</span><h2>${a.title}</h2><p>${a.desc}</p><p class="small">Three questions. Read carefully. No basic trivia.</p>`;
+a.questions.forEach((q,qi)=>{html+=`<div class="question"><div class="number small">QUESTION ${qi+1} / 3</div><p>${q[0]}</p><div>`;q[1].forEach((option,oi)=>{html+=`<button class="option" id="o${qi}_${oi}" onclick="answer(${qi},${oi})">${String.fromCharCode(65+oi)}. ${option}</button>`;});html+=`</div><div class="feedback" id="f${qi}"></div></div>`;});
+html+=`<div id="quizDone" class="hidden"><p class="feedback good">ARCHIVE CLEARED. Your knowledge has been provisionally acknowledged.</p><button onclick="backToArchives()">RETURN TO ARCHIVES</button></div>`;
+document.getElementById("quizContent").innerHTML=html;
+}
+function answer(qi,oi){
+if(answered[qi]!==undefined)return;let q=archives[activeArchive].questions[qi],f=document.getElementById("f"+qi);
+if(oi===q[2]){answered[qi]=true;document.getElementById("o"+qi+"_"+oi).classList.add("correct");f.textContent="Correct. "+q[3];f.className="feedback good";}
+else{document.getElementById("o"+qi+"_"+oi).classList.add("wrong");f.textContent="Incorrect. Reconsider the evidence. Try another option.";return;}
+if(Object.keys(answered).length===3){completedArchives.add(activeArchive);document.getElementById("quizDone").classList.remove("hidden");}
+}
+function backToArchives(){show("archives");renderArchives();}
+function revealLetter(){
+if(completedArchives.size!==10)return;
+show("finalLetter");
+document.getElementById("siteHeader").classList.add("hidden");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
